@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -33,6 +34,11 @@ class Product(models.Model):
 
 class Review(models.Model):
     text = models.TextField(verbose_name="Текст отзыва")
+    stars = models.PositiveSmallIntegerField(
+        default=5,
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+        verbose_name="Оценка (от 1 до 5)",
+    )
     product = models.ForeignKey(
         Product,
         on_delete=models.CASCADE,
