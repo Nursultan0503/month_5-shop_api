@@ -57,8 +57,7 @@ def category_detail_api_view(request, id):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     category.delete()
-    return Response(status=status.HTTP_204_NO_CONTENT)return Response(status=status.HTTP_204_NO_CONTENT)
-
+    return Response(status=status.HTTP_204_NO_CONTENT)
 # --- Товары ---
 @api_view(['GET', 'POST'])
 def product_list_api_view(request):
